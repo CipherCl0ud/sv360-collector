@@ -1,0 +1,26 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+*.local
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.idea/
+
+# Local exports & temp files
+*.csv.tmp
+exports/

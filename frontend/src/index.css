@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #030508;
+    color: #e2e8f0;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Active green ambient gradient backdrop (GPU-accelerated, zero oklab) */
+.aurora-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 55% at 15% 0%, rgba(16, 185, 129, 0.14), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 88% 100%, rgba(5, 150, 105, 0.14), transparent 60%),
+    linear-gradient(160deg, #020806 0%, #030508 52%, #020a07 100%);
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(88px);
+  will-change: transform, opacity;
+  transition: opacity 500ms ease;
+}
+
+.aurora-orb-1 {
+  width: 58vw;
+  height: 58vw;
+  max-width: 780px;
+  max-height: 780px;
+  top: -22%;
+  left: -12%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.34) 0%, rgba(5, 150, 105, 0.12) 45%, transparent 72%);
+  opacity: 0.7;
+  animation: aurora-drift-1 18s ease-in-out infinite alternate;
+}
+
+.aurora-orb-2 {
+  width: 52vw;
+  height: 52vw;
+  max-width: 720px;
+  max-height: 720px;
+  bottom: -24%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.3) 0%, rgba(16, 185, 129, 0.1) 48%, transparent 72%);
+  opacity: 0.65;
+  animation: aurora-drift-2 22s ease-in-out infinite alternate;
+}
+
+.aurora-orb-3 {
+  width: 44vw;
+  height: 44vw;
+  max-width: 620px;
+  max-height: 620px;
+  top: 28%;
+  left: 34%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, rgba(4, 120, 87, 0.08) 50%, transparent 72%);
+  opacity: 0.55;
+  animation: aurora-drift-3 15s ease-in-out infinite alternate;
+}
+
+/* Intensifies & speeds up slightly while scanning or downloading */
+.aurora-stage.aurora-boost .aurora-orb-1 {
+  opacity: 0.95;
+  animation-duration: 10s;
+}
+.aurora-stage.aurora-boost .aurora-orb-2 {
+  opacity: 0.9;
+  animation-duration: 12s;
+}
+.aurora-stage.aurora-boost .aurora-orb-3 {
+  opacity: 0.85;
+  animation-duration: 9s;
+}
+
+@keyframes aurora-drift-1 {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14%, 10%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(6%, 22%, 0) scale(0.96);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16%, -12%, 0) scale(1.14);
+  }
+  100% {
+    transform: translate3d(-8%, -20%, 0) scale(1.02);
+  }
+}
+
+@keyframes aurora-drift-3 {
+  0% {
+    transform: translate3d(-8%, 6%, 0) scale(0.92);
+  }
+  50% {
+    transform: translate3d(10%, -10%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-4%, -6%, 0) scale(1);
+  }
+}
+
+/* Translucent dark obsidian panels so the active green gradient glows through */
+.header-glass {
+  background: rgba(6, 11, 16, 0.78);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(52, 211, 153, 0.14);
+}
+
+.panel-glass {
+  background: rgba(7, 12, 18, 0.76);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(52, 211, 153, 0.14);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(52, 211, 153, 0.08);
+}
+
+/* Standard CSS button & progress gradients */
+.btn-scan {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+  border: 1px solid #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(14, 165, 233, 0.28);
+}
+.btn-scan:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+  border-color: #7dd3fc;
+  box-shadow: 0 6px 22px rgba(14, 165, 233, 0.38);
+}
+.btn-scan:disabled {
+  background: #0c1d2c;
+  border: 1px solid #163752;
+  color: #6495b8;
+  box-shadow: none;
+}
+
+.btn-download {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  border: 1px solid #34d399;
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.28);
+}
+.btn-download:hover:not(:disabled) {
+  background: linear-gradient(135deg, #047857 0%, #059669 100%);
+  border-color: #6ee7b7;
+  box-shadow: 0 6px 22px rgba(16, 185, 129, 0.38);
+}
+.btn-download:disabled {
+  background: #0e141f;
+  border: 1px solid #1e2838;
+  color: #4b5c75;
+  box-shadow: none;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+  border: 1px solid #fb7185;
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(225, 29, 72, 0.3);
+}
+.btn-danger:hover {
+  background: linear-gradient(135deg, #9f1239 0%, #be123c 100%);
+}
+
+/* Progress fills + animated shimmer sweep */
+.progress-fill-sky {
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+}
+.progress-fill-emerald {
+  background: linear-gradient(90deg, #059669 0%, #10b981 60%, #2dd4bf 100%);
+}
+.progress-fill-amber {
+  background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%);
+}
+.progress-fill-rose {
+  background: linear-gradient(90deg, #be123c 0%, #f43f5e 100%);
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.progress-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.progress-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: shimmer-sweep 1.6s ease-in-out infinite;
+}
+
+.map-glass {
+  background: rgba(8, 12, 18, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid #283447;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.backdrop-dim {
+  background: rgba(2, 4, 8, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+/* Sleek dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #253042 transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #253042;
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #3a4a63;
+}
+
+/* Leaflet dark styling + strict stacking isolation */
+.leaflet-container {
+  background: #06090f !important;
+  font-family: inherit !important;
+  isolation: isolate;
+}
+
+/* Zero-API-key dark basemap filter (applies only to map tiles, never markers/UI) */
+.dark-osm-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(95%) saturate(80%);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #283447 !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(8, 12, 18, 0.92) !important;
+  color: #e2e8f0 !important;
+  border-bottom: 1px solid #1f2937 !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 30px !important;
+  font-weight: 700 !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #162030 !important;
+  color: #34d399 !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-bottom: none !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(6, 9, 15, 0.85) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+  padding: 2px 8px !important;
+  border-top-left-radius: 0.5rem;
+}
+
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+.sv360-tooltip {
+  background: rgba(6, 9, 15, 0.95) !important;
+  border: 1px solid #2c394d !important;
+  border-radius: 0.5rem !important;
+  color: #f8fafc !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  padding: 4px 9px !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65) !important;
+}
+
+.sv360-tooltip::before {
+  border-top-color: rgba(6, 9, 15, 0.95) !important;
+}
+
+/* Pannellum 360° viewer controls */
+.pnlm-zoom-controls,
+.pnlm-fullscreen-toggle-button {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #94a3b8 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7) !important;
+  filter: invert(0.92) contrast(1.25) !important;
+  opacity: 1 !important;
+}
+
+.pnlm-zoom-controls .pnlm-control {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+.pnlm-zoom-controls .pnlm-control:hover,
+.pnlm-fullscreen-toggle-button:hover {
+  background-color: #e2e8f0 !important;
+}
