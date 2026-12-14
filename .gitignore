@@ -24,3 +24,4 @@ Thumbs.db
 # Local exports & temp files
 *.csv.tmp
 exports/
+*.osm.pbf

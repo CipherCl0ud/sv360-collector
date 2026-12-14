@@ -341,3 +341,33 @@
 .pnlm-fullscreen-toggle-button:hover {
   background-color: #e2e8f0 !important;
 }
+
+/* Leaflet-Geoman dark toolbar styling */
+.leaflet-pm-toolbar .leaflet-buttons-control-button {
+  background: rgba(8, 12, 18, 0.94) !important;
+  border-color: #283447 !important;
+}
+
+.leaflet-pm-toolbar .leaflet-buttons-control-button:hover {
+  background: #162030 !important;
+}
+
+.leaflet-pm-toolbar .button-container.active .leaflet-buttons-control-button {
+  background: #0a2d22 !important;
+  border-color: #34d399 !important;
+}
+
+.leaflet-pm-toolbar .control-icon {
+  filter: invert(0.92) brightness(1.1);
+}
+
+.leaflet-pm-toolbar .leaflet-pm-actions-container .leaflet-pm-action {
+  background: #0d141f !important;
+  color: #e2e8f0 !important;
+  border-color: #283447 !important;
+}
+
+.leaflet-pm-toolbar .leaflet-pm-actions-container .leaflet-pm-action:hover {
+  background: #1a2638 !important;
+  color: #34d399 !important;
+}
